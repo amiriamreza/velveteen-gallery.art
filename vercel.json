@@ -1,6 +1,20 @@
 {
   "redirects": [
-    { "source": "/auction", "destination": "/nomadsinorbitauction", "permanent": false },
-    { "source": "/auction/", "destination": "/nomadsinorbitauction", "permanent": false }
+    {
+      "source": "/auction",
+      "destination": "/nomadsinorbitauction",
+      "permanent": false
+    },
+    {
+      "source": "/auction/",
+      "destination": "/nomadsinorbitauction",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/grandtarotvelvet/:slug(fool|magician|devil|tower|moon|sun)",
+      "destination": "/grandtarotvelvet/piece/index.html"
+    }
   ]
 }

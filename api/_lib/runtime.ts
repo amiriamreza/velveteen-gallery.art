@@ -2,6 +2,8 @@ import Stripe from 'stripe'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import type { Deps, Reply } from './handlers.js'
 import { safeEqual } from './auth.js'
+import type { GtvDeps } from './gtv.js'
+import { redisKv } from './kv.js'
 import { redisStore } from './store.js'
 
 export function deps(): Deps {
@@ -38,4 +40,18 @@ export function fail(req: VercelRequest, res: VercelResponse, e: unknown) {
   }
   res.setHeader('Cache-Control', 'no-store')
   res.status(500).json(body)
+}
+
+export function gtvDeps(): GtvDeps {
+  const env = process.env
+  if (!env.STRIPE_SECRET_KEY) throw new Error('STRIPE_SECRET_KEY is not set')
+  return { kv: redisKv(env), stripe: new Stripe(env.STRIPE_SECRET_KEY), now: () => Date.now() }
+}
+
+/** Site origin for Stripe return links. Only our own hosts are trusted. */
+export function originOf(req: VercelRequest): string {
+  const raw = req.headers['x-forwarded-host'] || req.headers.host
+  const host = String(Array.isArray(raw) ? raw[0] : raw || '').toLowerCase()
+  const ok = /^(www\.)?velveteengallery\.art$/.test(host) || /^velveteen-gallery[a-z0-9-]*\.vercel\.app$/.test(host)
+  return ok ? `https://${host}` : 'https://www.velveteengallery.art'
 }

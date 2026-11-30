@@ -1,23 +1,13 @@
 import groupImg from '../assets/gtv/group.jpg'
-import foolImg from '../assets/gtv/fool.jpg'
-import magicianImg from '../assets/gtv/magician.jpg'
-import devilImg from '../assets/gtv/devil.jpg'
-import towerImg from '../assets/gtv/tower.jpg'
-import moonImg from '../assets/gtv/moon.jpg'
-import sunImg from '../assets/gtv/sun.jpg'
 import { HomeFooter, HomeNav } from '../home/chrome'
+import { CARDS } from './cards'
+import { useLive } from './Piece'
 
-// Cards in tarot order. Swap, reorder or add entries here.
-const CARDS: { src: string; title: string; alt: string }[] = [
-  { src: foolImg, title: 'The Fool', alt: 'The Fool: a supercar at a pink Miami sunset with flamingos and palm trees' },
-  { src: magicianImg, title: 'The Magician', alt: 'The Magician: a woman in a bunny costume leaning on a classic convertible, with a rabbit in a top hat and the Miami skyline' },
-  { src: devilImg, title: 'The Devil', alt: 'The Devil: a vintage car outside a modernist house, with two chained alligators' },
-  { src: towerImg, title: 'The Tower', alt: 'The Tower: a supercar with open doors in front of a skyscraper, with a leopard and palm trees' },
-  { src: moonImg, title: 'The Moon', alt: 'The Moon: a supercar with open doors on a teal bay with leaping dolphins and a glittering moon' },
-  { src: sunImg, title: 'The Sun', alt: 'The Sun: a Formula 1 car on an Art Deco street with a peacock and a gold sun' },
-]
+const usd = (n: number) => '$' + n.toLocaleString('en-US')
+
 
 export default function Gtv() {
+  const { live } = useLive()
   return (
     <>
       <HomeNav />
@@ -40,10 +30,13 @@ export default function Gtv() {
 
         <section className="g-grid" aria-label="The cards">
           {CARDS.map((c) => (
-            <figure key={c.title} className="g-card">
+            <a key={c.id} href={`/grandtarotvelvet/${c.id}`} className="g-card">
               <img src={c.src} alt={c.alt} loading="lazy" />
-              <figcaption>{c.title}</figcaption>
-            </figure>
+              <span className="g-cap">
+                <b>{c.title}</b>
+                <em>{(() => { const l = live?.find((p) => p.id === c.id); return !l ? '' : l.status === 'sold' ? 'Sold' : l.priceUsd != null ? usd(l.priceUsd) : 'View' })()}</em>
+              </span>
+            </a>
           ))}
         </section>
 

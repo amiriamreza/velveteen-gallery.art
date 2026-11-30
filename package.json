@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "test:gtv": "esbuild scripts/gtv-test.ts --bundle --platform=node --format=esm --outfile=/tmp/gtv-test.mjs --log-level=warning && node /tmp/gtv-test.mjs",
     "test:auction": "esbuild scripts/auction-test.ts --bundle --platform=node --format=esm --outfile=/tmp/auction-test.mjs --log-level=warning && node /tmp/auction-test.mjs"
   },
   "dependencies": {

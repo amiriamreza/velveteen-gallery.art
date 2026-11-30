@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import heroImg from './assets/hero-grass.jpg'
 import HeroAuction from './HeroAuction'
-import { CONTACT } from './spec'
+import { Filters, INSTAGRAM, SiteFooter, SiteNav, Socials } from './shared'
 import paintingImg from './assets/painting-acrylic.jpg'
 import robotImg from './assets/painting-robot.jpg'
 import digitalImg from './assets/digital.jpg'
@@ -13,7 +13,6 @@ import vectorvolImg from './assets/vectorvol.jpg'
 import nsGroupImg from './assets/ns-group.jpg'
 import farcasterImg from './assets/farcaster.jpg'
 import soupImg from './assets/soup-team.jpg'
-import miriamImg from './assets/miriam-1.jpg'
 import expoImg from './assets/expo-robot.jpg'
 import ceremonyImg from './assets/ns-ceremony.jpg'
 import formaImg from './assets/paint/forma.jpg'
@@ -47,17 +46,6 @@ const animPoster = Object.values(
   import.meta.glob('./assets/animated-poster.{jpg,png}', { eager: true, query: '?url', import: 'default' }),
 )[0] as string | undefined
 
-const INSTAGRAM = 'https://instagram.com/velveteengallery'
-const X_URL = 'https://x.com/velveteen0x'
-const FARCASTER = 'https://farcaster.xyz/velveteen'
-
-function Socials() {
-  return (
-    <div className="socials">
-      <a className="btn" href={CONTACT} target="_blank" rel="noreferrer"><b>Inquiries</b> DM @velveteengallery on IG</a>
-    </div>
-  )
-}
 const TITLE = 'Nomads in Orbit'
 
 type Spot = {
@@ -227,23 +215,6 @@ const WALL: { src: string; title: string; alt: string }[][] = [
   ],
 ]
 
-function Filters() {
-  return (
-    <svg className="defs" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <filter id="edge" x="-2%" y="-35%" width="104%" height="170%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.07" numOctaves="3" seed="9" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-    </svg>
-  )
-}
-
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('.rv')
@@ -261,18 +232,7 @@ export default function App() {
   return (
     <>
       <Filters />
-      <header className="nav">
-        <a href="/" className="brand">Velveteen Gallery</a>
-        <nav>
-          <a href="#piece">KZ art</a>
-          <a href="#animated">Animated</a>
-          <a href="#hidden">In the Paint</a>
-          <a href="#people">KZ art founders</a>
-          <a href="#community">Community art</a>
-          <a href="#about" className="keep">About</a>
-          <a href="/nomadsinorbitauction" className="keep nav-auction">Auction</a>
-        </nav>
-      </header>
+      <SiteNav />
 
       <main id="top">
         <section className="band g-yellow hero">
@@ -454,45 +414,9 @@ export default function App() {
           </p>
         </section>
 
-        <section id="about" className="band g-yellow about">
-          <div className="about-img rv">
-            <div className="pic">
-              <img src={miriamImg} alt="Velveteen with the painting in Astana" />
-            </div>
-          </div>
-          <div className="about-text rv">
-            <h2>Hi, I’m Velveteen :)</h2>
-            <p>
-              I’m a visual artist working in acrylics, digital illustration and velvet art. I studied industrial design at NC State and have worked as a graphic designer across many industries, including pharma, education and tech. I’m also the founder of <a href="https://chymira.com/" target="_blank" rel="noreferrer">Chymira</a>, a brand strategy and pitch deck studio for deep tech founders.
-            </p>
-            <p>
-              The Web3 community has shaped my life and my art. In 2021, Des Femmes Magazine commissioned me to illustrate an NFT holiday collection, and it sold out within a week. In 2023 I was commissioned to live paint at a Bitcoin-themed pool party, which led to live painting in cities around the world. In March 2026, my first physical piece went up in a gallery: Art Side of the Moon at BLVKBOOK Gallery in LA during the Oscars, a collaboration with Pink Floyd.
-            </p>
-            <p>
-              In May 2026 I left the US on a one-way ticket to Singapore, and I’ve lived as a digital nomad ever since. I’ve been to 10 countries so far, and I’ve live painted at the communities and pop-ups I’ve found along the way. My art is rooted in the place where it’s made.
-            </p>
-            <h3>Artist statement</h3>
-            <p>
-              I make vibrant, animal-centred compositions on canvas, combining acrylic paint with jewelry velvet for extra texture. My mission is simple: to bring people happiness and joy.
-            </p>
-            <p>
-              Velvet has been part of my life since I was six, when a Lisa Frank velvet art kit became the best gift I’d ever received. In 2020 I developed my own style of doodling small shapes that together form a larger image. I used it to draw thirty animal compositions on velvet, bound as The Velveteen Bubble (2021). When I prepared my first gallery piece in March 2026, I added velvet to a canvas for the first time, and it elevated the work.
-            </p>
-            <p>
-              Painting live shapes the work too. I paint in front of people, in the communities and streets where the piece will live, so each art piece carries a little of its surroundings and magic &lt;3
-            </p>
-            <Socials />
-          </div>
-        </section>
       </main>
 
-      <footer>
-        <span>© 2026 Velveteen Gallery</span>
-        <a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a>
-        <a href={X_URL} target="_blank" rel="noreferrer">X</a>
-        <a href={FARCASTER} target="_blank" rel="noreferrer">Farcaster</a>
-        <a href="https://www.miriamreza.com" target="_blank" rel="noreferrer">miriamreza.com</a>
-      </footer>
+      <SiteFooter />
     </>
   )
 }

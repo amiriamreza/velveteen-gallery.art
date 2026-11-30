@@ -39,7 +39,7 @@ export default function Home() {
         <a href="/" className="h-brand">Velveteen</a>
         <nav aria-label="Main">
           <a href="#works">Art</a>
-          <a href="#about">About</a>
+          <a href="/about">About</a>
           <a href={AUCTION} className="h-auction">Auction</a>
         </nav>
       </header>
@@ -61,13 +61,11 @@ export default function Home() {
           <p className="h-cap">Nomads in Orbit, 2026</p>
         </section>
 
-        <section id="about" className="h-intro">
+        <section className="h-intro">
           <div className="h-who">
-            <h1>
-              <span className="w">Velveteen</span> is a visual artist
-            </h1>
+            <h1>Hello I’m Velveteen :)</h1>
             <p>
-              I make acrylic paintings and digital illustrations. I paint live in the communities I pass through, so each piece carries a little of the place it was made.
+              I specialize in digital art, acrylic paintings, and my favorite medium to work in is velvet. My art is vibrant in color often incorporating animals as main subjects or motifs. I aim to bring people joy through my art
             </p>
           </div>
           <ul className="h-list">

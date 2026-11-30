@@ -215,3 +215,8 @@ b{font-weight:700}
 .hero-cap{margin:18px 0 0;text-align:center;font-size:18px}
 .hero-cap b{font-family:var(--head);font-weight:400;font-size:20px}
 @media (prefers-reduced-motion:reduce){.ha-badge.on i{animation:none}}
+
+/* About page: the yellow band starts right under the header */
+.about-page.band::before{display:none}
+.about-page{padding-top:72px;min-height:calc(100vh - 64px)}
+.about-text h1{font-size:clamp(32px,3.8vw,52px);margin-bottom:22px}

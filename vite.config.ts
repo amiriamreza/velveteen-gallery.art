@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(__dirname, 'index.html'),
+        grandtarotvelvet: resolve(__dirname, 'grandtarotvelvet/index.html'),
         about: resolve(__dirname, 'about/index.html'),
         nomadsinorbit: resolve(__dirname, 'nomadsinorbit/index.html'),
         nomadsinorbitauction: resolve(__dirname, 'nomadsinorbitauction/index.html'),

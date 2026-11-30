@@ -5,28 +5,27 @@ import formaImg from '../assets/paint/forma.jpg'
 import islandImg from '../assets/paint/island.jpg'
 import mtnImg from '../assets/paint/mtn.jpg'
 import nsImg from '../assets/paint/ns.jpg'
-import parkImg from '../assets/paint/parkcity.jpg'
+import gtvCover from '../assets/gtv/cover.jpg'
+import { HomeFooter, HomeNav } from './chrome'
 
 const INSTAGRAM = 'https://instagram.com/velveteengallery'
-const X_URL = 'https://x.com/velveteen0x'
-const FARCASTER = 'https://farcaster.xyz/velveteen'
 const PIECE = '/nomadsinorbit'
-const AUCTION = '/nomadsinorbitauction'
+const GTV = '/grandtarotvelvet'
 
 type Work = { src: string; title: string; alt: string; href?: string; pos?: string }
 
 // Selected works. Swap, reorder or add entries here. Entries with an href are clickable.
 const WORKS: Work[] = [
+  { src: gtvCover, title: 'Grand Tarot Velvet', alt: 'Six Miami-themed tarot cards in pink, yellow, teal, green, purple and red', href: GTV },
   { src: nomadsImg, title: 'Nomads in Orbit', alt: 'Nomads in Orbit, acrylic painting of a yurt held up by drones, on an easel in the grass in Astana', href: PIECE, pos: 'center 72%' },
   { src: formaImg, title: 'Forma Bristol Pop up', alt: 'Acrylic painting of a bridge, a red phone box and a pink unicorn on a yellow ground' },
   { src: islandImg, title: 'Island DAO v4, Koh Samui, Thailand', alt: 'Acrylic painting of a monitor lizard drinking from a purple coconut on a beach at sunset' },
   { src: mtnImg, title: 'MTN DAO v9 Salt Lake City', alt: 'Acrylic painting of a goat climbing coloured blocks under a green and purple night sky', pos: 'center 40%' },
   { src: nsImg, title: 'Network School Malaysia', alt: 'Acrylic painting of a pink turtle carrying a green city, floating over a bay' },
-  { src: parkImg, title: 'The Last Sundance Park City', alt: 'Velveteen sitting on the road in Park City with a painting of a deer in front of mountains', pos: 'center 62%' },
 ]
 
 const TIMELINE: { year: string; title: string; where?: string; href?: string }[] = [
-  { year: 'Dec 2026', title: 'Grand Tarot Velvet,', where: 'BitBasel Gallery, Miami' },
+  { year: 'Dec 2026', title: 'Grand Tarot Velvet,', where: 'BitBasel Gallery, Miami', href: GTV },
   { year: 'Sept 2026', title: 'Nomads in Orbit,', where: 'Alem.AI, Astana, Kazakhstan', href: PIECE },
   { year: 'Aug 2026', title: 'El Tigre Space Dragon,', where: 'NFT NYC, Times Square Billboard' },
   { year: 'Mar 2026', title: 'The Art Side of the Moon,', where: 'BLVKBOOK Gallery, Los Angeles' },
@@ -35,14 +34,7 @@ const TIMELINE: { year: string; title: string; where?: string; href?: string }[]
 export default function Home() {
   return (
     <>
-      <header className="h-nav">
-        <a href="/" className="h-brand">Velveteen</a>
-        <nav aria-label="Main">
-          <a href="#works">Art</a>
-          <a href="/about">About</a>
-          <a href={AUCTION} className="h-auction">Auction</a>
-        </nav>
-      </header>
+      <HomeNav />
 
       <main>
         <section className="h-hero" aria-label="Nomads in Orbit">
@@ -103,13 +95,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="h-foot">
-        <span>© 2026 Velveteen Gallery</span>
-        <a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a>
-        <a href={X_URL} target="_blank" rel="noreferrer">X</a>
-        <a href={FARCASTER} target="_blank" rel="noreferrer">Farcaster</a>
-        <a href="https://www.miriamreza.com" target="_blank" rel="noreferrer">miriamreza.com</a>
-      </footer>
+      <HomeFooter />
     </>
   )
 }

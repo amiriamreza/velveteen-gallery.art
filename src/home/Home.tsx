@@ -1,6 +1,6 @@
 import animSrc from '../assets/animated.mp4'
 import animPoster from '../assets/animated-poster.jpg'
-import nomadsImg from '../assets/painting-flat.jpg'
+import nomadsImg from '../assets/hero-grass.jpg'
 import formaImg from '../assets/paint/forma.jpg'
 import islandImg from '../assets/paint/island.jpg'
 import mtnImg from '../assets/paint/mtn.jpg'
@@ -17,7 +17,7 @@ type Work = { src: string; title: string; alt: string; href?: string; pos?: stri
 
 // Selected works. Swap, reorder or add entries here. Entries with an href are clickable.
 const WORKS: Work[] = [
-  { src: nomadsImg, title: 'Nomads in Orbit', alt: 'Nomads in Orbit, acrylic painting of a yurt held up by drones', href: PIECE },
+  { src: nomadsImg, title: 'Nomads in Orbit', alt: 'Nomads in Orbit, acrylic painting of a yurt held up by drones, on an easel in the grass in Astana', href: PIECE, pos: 'center 72%' },
   { src: formaImg, title: 'Forma Bristol Pop up', alt: 'Acrylic painting of a bridge, a red phone box and a pink unicorn on a yellow ground' },
   { src: islandImg, title: 'Island DAO v4, Koh Samui, Thailand', alt: 'Acrylic painting of a monitor lizard drinking from a purple coconut on a beach at sunset' },
   { src: mtnImg, title: 'MTN DAO v9 Salt Lake City', alt: 'Acrylic painting of a goat climbing coloured blocks under a green and purple night sky', pos: 'center 40%' },
@@ -26,10 +26,10 @@ const WORKS: Work[] = [
 ]
 
 const TIMELINE: { year: string; title: string; where?: string; href?: string }[] = [
-  { year: '2026', title: 'Nomads in Orbit,', where: 'Alem.AI, Astana, Kazakhstan', href: PIECE },
-  { year: '2026', title: 'The Art Side of the Moon,', where: 'BLVKBOOK Gallery, Los Angeles' },
-  { year: '2023', title: 'First live painting commission,', where: 'Bitcoin-themed pool party' },
-  { year: '2021', title: 'Des Femmes Magazine NFT holiday collection,', where: 'sold out in a week' },
+  { year: 'Dec 2026', title: 'Grand Tarot Velvet,', where: 'BitBasel Gallery, Miami' },
+  { year: 'Sept 2026', title: 'Nomads in Orbit,', where: 'Alem.AI, Astana, Kazakhstan', href: PIECE },
+  { year: 'Aug 2026', title: 'El Tigre Space Dragon,', where: 'NFT NYC, Times Square Billboard' },
+  { year: 'Mar 2026', title: 'The Art Side of the Moon,', where: 'BLVKBOOK Gallery, Los Angeles' },
 ]
 
 export default function Home() {
@@ -63,7 +63,7 @@ export default function Home() {
 
         <section className="h-intro">
           <div className="h-who">
-            <h1>Hello I’m Velveteen :)</h1>
+            <h1>Hello I’m Velveteen&nbsp;:)</h1>
             <p>
               I specialize in digital art, acrylic paintings, and my favorite medium to work in is velvet. My art is vibrant in color often incorporating animals as main subjects or motifs. I aim to bring people joy through my art
             </p>

@@ -135,7 +135,6 @@ export default function Piece() {
           <dl>
             <div><dt>Title</dt><dd>{card.title}</dd></div>
             <div><dt>Collection</dt><dd><a href="/grandtarotvelvet">Grand Tarot Velvet</a></dd></div>
-            <div><dt>Artist</dt><dd>Velveteen</dd></div>
             <div><dt>Year</dt><dd>2026</dd></div>
             <div><dt>Medium</dt><dd>{MEDIUM}</dd></div>
             {SIZE && <div><dt>Size</dt><dd>{SIZE}</dd></div>}

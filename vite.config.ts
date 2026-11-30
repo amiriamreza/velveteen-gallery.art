@@ -7,8 +7,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        auction: resolve(__dirname, 'auction/index.html'),
+        home: resolve(__dirname, 'index.html'),
+        nomadsinorbit: resolve(__dirname, 'nomadsinorbit/index.html'),
+        nomadsinorbitauction: resolve(__dirname, 'nomadsinorbitauction/index.html'),
       },
     },
   },

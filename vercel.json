@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/auction", "destination": "/nomadsinorbitauction", "permanent": false },
+    { "source": "/auction/", "destination": "/nomadsinorbitauction", "permanent": false }
+  ]
+}

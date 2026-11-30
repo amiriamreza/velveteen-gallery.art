@@ -77,7 +77,7 @@ export default function HeroAuction() {
         <li>A bid in the last 10 minutes extends the close by 10 minutes.</li>
         {open && live?.reserveMet === false && <li>Reserve not met.</li>}
       </ul>
-      <a className="btn gold" href="/auction/">
+      <a className="btn gold" href="/nomadsinorbitauction">
         {open ? 'View the auction and bid' : 'View the auction'}
       </a>
     </aside>

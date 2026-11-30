@@ -406,7 +406,7 @@ export default function AuctionPage() {
           </dl>
           <p className="a-note">
             The painting is the lot. It ships from the United States, and it comes with the story of its making. See the full
-            piece and its animated version on the <a href="/#animated">main page</a>.
+            piece and its animated version on the <a href="/nomadsinorbit#animated">main page</a>.
           </p>
         </div>
       </section>

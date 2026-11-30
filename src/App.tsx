@@ -262,7 +262,7 @@ export default function App() {
     <>
       <Filters />
       <header className="nav">
-        <a href="#top" className="brand">Velveteen Gallery</a>
+        <a href="/" className="brand">Velveteen Gallery</a>
         <nav>
           <a href="#piece">KZ art</a>
           <a href="#animated">Animated</a>
@@ -270,7 +270,7 @@ export default function App() {
           <a href="#people">KZ art founders</a>
           <a href="#community">Community art</a>
           <a href="#about" className="keep">About</a>
-          <a href="/auction/" className="keep nav-auction">Auction</a>
+          <a href="/nomadsinorbitauction" className="keep nav-auction">Auction</a>
         </nav>
       </header>
 

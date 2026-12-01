@@ -113,7 +113,7 @@ export async function createCheckout(d: GtvDeps, body: unknown, origin: string):
             unit_amount: p.priceCents,
             product_data: {
               name: `Grand Tarot Velvet: ${p.title}`,
-              description: 'Original artwork by Velveteen, 2026. Acrylic, glitter and laser-cut velvet on panel.',
+              description: 'Original artwork by Velveteen, 2026. Acrylic, glitter and laser-cut velvet on panel, 10.5 × 17.75 in.',
               images: [`${origin}/gtv/${p.id}.jpg`],
             },
           },

@@ -16,7 +16,7 @@ export default function Gtv() {
           <h1>Grand Tarot Velvet</h1>
           <div className="g-meta">
             <p>
-              Six Miami-themed tarot cards in acrylic, glitter and laser-cut velvet on panel.
+              Six Miami-themed tarot cards in acrylic, glitter and laser-cut velvet on panel, each a scaled-up tarot card at 10.5 × 17.75 in.
             </p>
             <ul>
               <li><span className="y">Dec 2026</span> BitBasel Gallery, Miami</li>

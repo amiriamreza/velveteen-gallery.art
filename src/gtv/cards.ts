@@ -14,8 +14,8 @@ export interface Card {
   alt: string
 }
 
-/** Physical size of each panel, e.g. '12 × 12 in'. Leave null until confirmed; the page hides it. */
-export const SIZE: string | null = null
+/** Physical size of each panel. Set to null to hide it. */
+export const SIZE: string | null = '10.5 × 17.75 in'
 export const MEDIUM = 'Acrylic, glitter and laser-cut velvet on panel'
 
 // Cards in tarot order. Prices live in api/_lib/gtv.ts.

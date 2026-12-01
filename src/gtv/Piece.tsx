@@ -1,32 +1,15 @@
 import { useEffect, useState } from 'react'
+import { PIECES, SET_PRICE_CENTS } from '../../api/_lib/catalog'
 import { HomeFooter, HomeNav } from '../home/chrome'
 import { CONTACT } from '../spec'
 import { CARDS, MEDIUM, SIZE } from './cards'
-
-type Status = 'available' | 'held' | 'sold' | 'inquire'
-interface Live { id: string; status: Status; priceUsd: number | null; shippingUsd: number | null }
-
-const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })
+import { startCheckout, useLive, usd, type Status } from './live'
 
 function slugFromUrl(): string {
   const q = new URLSearchParams(location.search).get('p')
   if (q) return q
   const parts = location.pathname.split('/').filter(Boolean)
   return parts[parts.length - 1] === 'piece' ? '' : parts[parts.length - 1] || ''
-}
-
-export function useLive() {
-  const [live, setLive] = useState<Live[] | null>(null)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    let off = false
-    fetch('/api/gtv')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j) => !off && setLive(j.pieces))
-      .catch(() => !off && setFailed(true))
-    return () => { off = true }
-  }, [])
-  return { live, failed }
 }
 
 export default function Piece() {
@@ -54,35 +37,25 @@ export default function Piece() {
     )
   }
 
+  const catalog = PIECES.find((p) => p.id === card.id)
+  const price = catalog?.priceCents == null ? null : catalog.priceCents / 100
   const me = live?.find((p) => p.id === card.id)
+  // Without a working shop backend the page still shows the price, and buying goes through Instagram.
   const status: Status | 'loading' = paid ? 'sold' : failed ? 'inquire' : !me ? 'loading' : me.status
-  const price = me?.priceUsd ?? null
-  const ship = me?.shippingUsd ?? null
   const others = CARDS.filter((c) => c.id !== card.id)
 
   async function buy() {
     setBusy(true)
     setMsg('')
-    try {
-      const r = await fetch('/api/gtv-checkout', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ id: card!.id }),
-      })
-      const j = await r.json().catch(() => ({}))
-      if (r.ok && j.url) {
-        location.href = j.url
-        return
-      }
-      setMsg(j.message || 'Something went wrong. Please try again, or message me on Instagram.')
-    } catch {
-      setMsg('Something went wrong. Please try again, or message me on Instagram.')
+    const m = await startCheckout(card!.id)
+    if (m) {
+      setMsg(m)
+      setBusy(false)
     }
-    setBusy(false)
   }
 
-  const label = { available: 'Available', held: 'Checkout in progress', sold: 'Sold', inquire: 'Price on request', loading: ' ' }[status]
-  const dot = status === 'available' ? 'on' : status === 'held' ? 'wait' : 'off'
+  const label = { available: 'Available', held: 'Checkout in progress', sold: 'Sold', inquire: 'Available by inquiry', loading: ' ' }[status]
+  const dot = status === 'available' || status === 'inquire' ? 'on' : status === 'held' ? 'wait' : 'off'
 
   return (
     <>
@@ -122,10 +95,13 @@ export default function Piece() {
               )}
             </div>
             {msg && <p className="p-err" role="alert">{msg}</p>}
-            {status === 'available' && (
+            {status !== 'sold' && (
               <p className="p-fine">
-                Secure checkout by Stripe. {ship == null ? 'Shipping from the US is paid by the buyer and added at checkout.' : `Includes ${usd(ship)} shipping from the US.`}
+                {status === 'available' && 'Secure checkout by Stripe. '}Ships worldwide from the US. Shipping is quoted separately and paid by the buyer.
               </p>
+            )}
+            {status !== 'sold' && (
+              <p className="p-fine p-set"><a href="/grandtarotvelvet#set">Or own all six cards for {usd(SET_PRICE_CENTS / 100)} →</a></p>
             )}
           </div>
         </div>
@@ -140,7 +116,7 @@ export default function Piece() {
             {SIZE && <div><dt>Size</dt><dd>{SIZE}</dd></div>}
             <div><dt>Edition</dt><dd>Unique original</dd></div>
             <div><dt>Shown</dt><dd>BitBasel Gallery, Miami, Dec 2026</dd></div>
-            <div><dt>Shipping</dt><dd>From the US, paid by the buyer</dd></div>
+            <div><dt>Shipping</dt><dd>Worldwide from the US, paid by the buyer</dd></div>
           </dl>
         </section>
 

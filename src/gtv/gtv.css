@@ -64,3 +64,11 @@
   .p-details dl{grid-template-columns:1fr}
   .p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* complete set */
+.g-set{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);align-items:center;margin-top:clamp(48px,6vw,96px);padding:clamp(24px,3.4vw,48px);border:1px solid var(--line);background:#0d0d0d;scroll-margin-top:90px}
+.g-set h2{font-size:clamp(26px,3vw,42px);line-height:1.1;font-weight:400;letter-spacing:-.01em;margin:12px 0 14px}
+.g-set-sub{color:var(--mut);font-size:clamp(16px,1.2vw,18px);max-width:36em}
+.g-set-buy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.p-set{margin-top:10px}.p-set a{color:var(--fg)}
+@media (max-width:900px){.g-set{grid-template-columns:1fr}}

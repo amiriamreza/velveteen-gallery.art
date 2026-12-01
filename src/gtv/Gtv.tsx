@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { PIECES, SET_PRICE_CENTS } from '../../api/_lib/catalog'
-import groupImg from '../assets/gtv/group.jpg'
 import { HomeFooter, HomeNav } from '../home/chrome'
 import { CONTACT } from '../spec'
 import { CARDS, SIZE } from './cards'
@@ -35,17 +34,13 @@ export default function Gtv() {
           <h1>Grand Tarot Velvet</h1>
           <div className="g-meta">
             <p>
-              Six Miami-themed tarot cards in acrylic, glitter and laser-cut velvet on panel, each a scaled-up tarot card{SIZE ? ` at ${SIZE}` : ''}.
+              Grand Tarot Velvet is a collection of oversized Miami-themed tarot cards that are GTA6 inspired, where palm-lined drives and sports cars meet the Major Arcana. Each card measures 10.5 by 17.75 inches, hand painted with acrylic and glitter, then ornamented with laser-cut velvet designs.
             </p>
             <ul>
               <li><span className="y">Dec 2026</span> BitBasel Gallery, Miami</li>
             </ul>
           </div>
         </section>
-
-        <figure className="g-hero">
-          <img src={groupImg} alt="The six Grand Tarot Velvet cards laid out together: The Fool, The Sun, The Moon, The Tower, The Magician and The Devil" />
-        </figure>
 
         <section className="g-grid" aria-label="The cards">
           {CARDS.map((c) => {
